@@ -1,0 +1,25 @@
+bundle:
+  name: cosim_release_dashboard
+
+resources:
+  apps:
+    cosim_release_dashboard:
+      name: cosim-release-dashboard
+      description: CoSim release timing, content, and issues dashboard
+      source_code_path: .
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://YOUR_WORKSPACE.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://YOUR_WORKSPACE.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE

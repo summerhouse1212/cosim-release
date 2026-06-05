@@ -1,0 +1,19 @@
+command:
+  - streamlit
+  - run
+  - app.py
+  - --server.port
+  - "8000"
+  - --server.address
+  - "0.0.0.0"
+env:
+  - name: STREAMLIT_GATHER_USAGE_STATS
+    value: "false"
+  - name: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+    value: "false"
+  # Comma-separated GM emails/usernames allowed to edit the Summary table.
+  # - name: COSIM_EDITORS
+  #   value: "you@gm.com,colleague@gm.com"
+  # Optional shared password used with an approved email to unlock editing.
+  # - name: COSIM_EDIT_PASSWORD
+  #   value: "set-a-team-password"
